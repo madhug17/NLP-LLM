@@ -6,7 +6,9 @@ ffn = nn.Sequential(
     nn.ReLU(),
     nn.Linear(32,8)
 )
-output = ffn(x)
+ffn_output = ffn(x)
+final_output = x+ffn_output
+
 print("Input shape:", x.shape)
-print("Output shape:", output.shape)
-print(output)
+print("Output shape:", ffn_output.shape)
+print(final_output)
