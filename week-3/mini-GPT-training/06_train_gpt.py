@@ -1,9 +1,11 @@
+
 import json
 import math
 import torch
 import torch.nn as nn
 
 from torch.utils.data import Dataset, DataLoader
+from tqdm import tqdm
 
 with open("vocabulary.json", "r", encoding="utf-8") as file:
     word_to_id = json.load(file)
@@ -16,15 +18,16 @@ with open("encoded_text.txt", "r", encoding="utf-8") as file:
 print("Vocabulary size:", vocab_size)
 print("Total tokens:", len(encoded_text))
 
-sequence_length = 32
-batch_size = 32
+
+sequence_length = 16
+batch_size = 8
 
 embedding_dim = 64
 num_heads = 4
 hidden_dim = 256
 num_layers = 2
 
-epochs = 10
+epochs = 2
 learning_rate = 0.0003
 
 device = torch.device(
@@ -32,6 +35,7 @@ device = torch.device(
 )
 
 print("Training device:", device)
+
 
 class RamayanaDataset(Dataset):
 
@@ -54,6 +58,7 @@ class RamayanaDataset(Dataset):
 
         return x, y
 
+
 dataset = RamayanaDataset(
     encoded_text,
     sequence_length
@@ -62,11 +67,14 @@ dataset = RamayanaDataset(
 dataloader = DataLoader(
     dataset,
     batch_size=batch_size,
-    shuffle=True
+    shuffle=True,
+    num_workers=0,
+    pin_memory=(device.type == "cuda")
 )
 
 print("Training examples:", len(dataset))
 print("Total batches:", len(dataloader))
+
 
 def create_positional_encoding(max_seq_len, embedding_dim):
 
@@ -93,9 +101,18 @@ def create_positional_encoding(max_seq_len, embedding_dim):
 
     return pe.unsqueeze(0)
 
+
+
+
 class GPTDecoderBlock(nn.Module):
 
-    def __init__(self, embedding_dim, num_heads, hidden_dim):
+    def __init__(
+        self,
+        embedding_dim,
+        num_heads,
+        hidden_dim,
+        max_seq_len
+    ):
         super().__init__()
 
         self.attention = nn.MultiheadAttention(
@@ -113,22 +130,24 @@ class GPTDecoderBlock(nn.Module):
         self.norm1 = nn.LayerNorm(embedding_dim)
         self.norm2 = nn.LayerNorm(embedding_dim)
 
+        # Create causal mask once and reuse it
+        mask = torch.triu(
+            torch.ones(max_seq_len, max_seq_len),
+            diagonal=1
+        ).bool()
+
+        self.register_buffer("causal_mask", mask)
+
     def forward(self, x):
 
         seq_len = x.size(1)
 
-        mask = torch.triu(
-            torch.ones(
-                seq_len,
-                seq_len,
-                device=x.device
-            ),
-            diagonal=1
-        ).bool()
+        mask = self.causal_mask[:seq_len, :seq_len]
 
         attention_output, _ = self.attention(
             x, x, x,
-            attn_mask=mask
+            attn_mask=mask,
+            need_weights=False
         )
 
         x = self.norm1(x + attention_output)
@@ -169,7 +188,8 @@ class MiniGPT(nn.Module):
             GPTDecoderBlock(
                 embedding_dim,
                 num_heads,
-                hidden_dim
+                hidden_dim,
+                max_seq_len
             )
             for _ in range(num_layers)
         ])
@@ -197,7 +217,6 @@ class MiniGPT(nn.Module):
         logits = self.output_head(x)
 
         return logits
-
 model = MiniGPT(
     vocab_size=vocab_size,
     embedding_dim=embedding_dim,
@@ -207,10 +226,16 @@ model = MiniGPT(
     max_seq_len=sequence_length
 ).to(device)
 
+total_parameters = sum(
+    p.numel()
+    for p in model.parameters()
+    if p.requires_grad
+)
+
 print("\nMini GPT initialized!")
-print("Total parameters:", sum(
-    p.numel() for p in model.parameters()
-))
+print("Total trainable parameters:", total_parameters)
+
+
 
 loss_function = nn.CrossEntropyLoss()
 
@@ -218,6 +243,8 @@ optimizer = torch.optim.Adam(
     model.parameters(),
     lr=learning_rate
 )
+
+
 
 print("\nStarting Mini GPT training...\n")
 
@@ -227,7 +254,12 @@ for epoch in range(epochs):
 
     total_loss = 0
 
-    for input_batch, target_batch in dataloader:
+    progress_bar = tqdm(
+        dataloader,
+        desc=f"Epoch {epoch + 1}/{epochs}"
+    )
+
+    for input_batch, target_batch in progress_bar:
 
         input_batch = input_batch.to(device)
         target_batch = target_batch.to(device)
@@ -247,12 +279,19 @@ for epoch in range(epochs):
 
         total_loss += loss.item()
 
+        progress_bar.set_postfix(
+            loss=f"{loss.item():.4f}"
+        )
+
     average_loss = total_loss / len(dataloader)
 
     print(
         f"Epoch [{epoch + 1}/{epochs}], "
-        f"Loss: {average_loss:.4f}"
+        f"Average Loss: {average_loss:.4f}"
     )
+
+
+
 
 torch.save(
     {
