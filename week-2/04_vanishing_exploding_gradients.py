@@ -11,7 +11,7 @@ x = torch.rand(1,100,10)
 output , hidden = rnn(x)
 loss = output.sum()
 loss.backward()
-for seq_length in [10, 50, 100, 200, 500, 1000]:
+for seq_length in [10, 50, 100, 200, 500, 1000]: # dataset 
 
     rnn.zero_grad()
 

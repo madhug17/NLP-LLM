@@ -1,9 +1,9 @@
 import torch
 import torch.nn as nn
 
-input_size = 10
+input_size = 10 #converting in range of 1 - 10 embedding values like 0.654,0.232
 hidden_size = 20
-sequence_length = 5
+sequence_length = 5 # no of words in sentence 
 batch_size = 2
 lstm = nn.LSTM(
     input_size=input_size,

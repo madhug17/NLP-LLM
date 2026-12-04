@@ -20,5 +20,5 @@ print("Output shape:", output.shape)
 print("Hidden shape:", hidden.shape)
 
 # Update gate 
-# reset gate 
+# reset gate next
 

@@ -28,5 +28,5 @@ def merge_pair(tokens,selected_pair):
             i+=1
     return new_tokens
 tokens = byte_values.copy()
-tokens = merge_pair(tokens,(99,97))
+tokens = merge_pair(tokens,(99,97)) # it will combined the numbers tokens if the values in pair like ca + t and ca+r 
 print(tokens)
