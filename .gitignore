@@ -1,0 +1,10 @@
+
+week-4/ramayana_distilgpt2_finetuned/
+*.safetensors
+*.bin
+
+*.safetensors
+*.bin
+*.pth
+*ramayana_distilgpt2_finetuned/
+*chroma_db/

@@ -1,0 +1,52 @@
+[
+    {
+        "user_input": "Who was the father of Rama?",
+        "retrieved_contexts": [
+            "Therefore in this age, beholding my son established in (the dominion of) this entire earth, I shall repair unto heaven.\" Seeing him (Rāma) thus crowned with all these various as well as other sterling and immeasurable virtues rare among other princes, the king then took counsel with his ministers, and made up his mind to confer upon Rāma the dignity of heir-apparent.",
+            "And among all those princes, the eldest, Rāma, like unto Ketu,27 and the special delight of his father, became the object of general regard, even as the self-create Himself.",
+            "And that lord, Jamadagni's son Rāma, having gone round Rāma, the son of Daçarātha, and honored (by all), set out (for his own quarters)."
+        ],
+        "response": "Daçartha",
+        "reference": "Dasharatha was the father of Rama."
+    },
+    {
+        "user_input": "Who was Rama's younger brother?",
+        "retrieved_contexts": [
+            "Having been followed far by his father Daçarātha along with the citizens, Rāma met with the virtuous and beloved king of the Nishādas; and then in company with Guha, Lakshmana,and Sitā, dismissed his charioteer on the banks of the Ganges at Sringaverapura.",
+            "And on the eve of his departure for the forest, that enhancer of Sumitrā's joy and favorite of his brother (Rāma), his dear brother Lakshmana, endowed with humility, displaying brotherliness, followed him out of affection.",
+            "Therefore in this age, beholding my son established in (the dominion of) this entire earth, I shall repair unto heaven.\" Seeing him (Rāma) thus crowned with all these various as well as other sterling and immeasurable virtues rare among other princes, the king then took counsel with his ministers, and made up his mind to confer upon Rāma the dignity of heir-apparent."
+        ],
+        "response": "Lakshmana",
+        "reference": "Lakshmana was Rama's younger brother."
+    },
+    {
+        "user_input": "Who was Rama's wife?",
+        "retrieved_contexts": [
+            "Thy co-wife, Rāma's mother, had formerly through pride and good fortune been slighted by thee.",
+            "And Rāma's wives114 together with their hand-maids will be filled with delight; and in consequence of Bharata's name, thy daughters in-law will be afflicted with sorrow.\" Seeing Mantharā dead set against Rāma, and speaking in this wise, the noble Kaikeyi praised the virtues of Rāma.",
+            "Exquisitely beautiful damsels, adorned with various ornaments and dresses, standing by the windows began to shower flowers upon the head of the foe-destroyer Rāma, and those spotless beauties with a view to please Rāma,some standing on the buildings and some on the ground began to praise him: —\"Oh thou, delight of thy mother, surely has mother Kauçalyā become exceedingly gratified, on seeing thee of successful journey to accept the heir- apparentship of the throne.\" Those ladies thought that Sitā, the captivater of Rāma's heart was surely the best of all women and for certain had she performed some great austerities in her past life or else she would not have been the companion of Rāma, like unto Rohini, the companion of Moon."
+        ],
+        "response": "Rma's mother, had formerly through pride and good fortune been slighted by thee. And Rma's wives114 together with their hand-maid",
+        "reference": "Sita was Rama's wife."
+    },
+    {
+        "user_input": "Which kingdom did Rama belong to?",
+        "retrieved_contexts": [
+            "O son, as soon as I heard of Rāma's (coming) installation, I asked for the kingdom to be conferred on thee, and Rāma to be banished.",
+            "The long-lived aged monarch reflected, saying,—“How can Rāma become king, I living; and how can this delight be mine?” And this supreme desire rolled in his heart,—“When shall I behold my beloved son installed106 in the kingdom?",
+            "Therefore in this age, beholding my son established in (the dominion of) this entire earth, I shall repair unto heaven.\" Seeing him (Rāma) thus crowned with all these various as well as other sterling and immeasurable virtues rare among other princes, the king then took counsel with his ministers, and made up his mind to confer upon Rāma the dignity of heir-apparent."
+        ],
+        "response": "I don't know",
+        "reference": "Rama belonged to the kingdom of Ayodhya."
+    },
+    {
+        "user_input": "Who was Hanuman devoted to?",
+        "retrieved_contexts": [
+            "The ever-devoted Hanumana glorying in the appellation of Rāma's servant,—ever-prompt at the beck and call of his master to lay down his",
+            "ty Hanumān crossed the salt sea extending for a hundred yojanas.",
+            "rainy season; and the ire of the lion of Raghu's race; the levying of forces; and the despatch of envoys in different directions; and the assignment by Sugriva of different quarters to the monkeys; the making over of his ring by Rāma to Hanumān; Jāmbubāna's discovery of the cave; the fasting of the monkeys on the shore of the ocean; Hanuman's interview with Sampāti; Hanumān's ascension of the mountain, and his bounding over the main; and his sight of the Maināka at the injunction of Ocean; the ring of Rākshasis; Hanumān's meeting with the Rākshasa Chyāgrāha; Hanumān's destruction of Sinhikāya; and Hanumān's sight of Lankā, and his entrance by night into Lankā; his ascertaining of conduct in times of helplessness; his journey to the tavern; and his sight of the inner apartments; and his sight of Rāvana and of his car Pushpaka; his walk to the Asoka wood, and sight there of Sitā; his presentation of the ring to Sitā and converse with her; and the roaring of the Rākshasis; and dreaming o"
+        ],
+        "response": "Rma's servant",
+        "reference": "Hanuman was devoted to Lord Rama."
+    }
+]
