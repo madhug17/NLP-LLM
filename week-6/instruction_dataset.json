@@ -1,0 +1,18 @@
+[
+    {
+        "instruction": "Who was the father of Rama?",
+        "response": "Dasharatha was the father of Rama."
+    },
+    {
+        "instruction": "Who was the wife of Rama?",
+        "response": "Sita was the wife of Rama."
+    },
+    {
+        "instruction": "Who was the younger brother of Rama?",
+        "response": "Lakshmana was the younger brother of Rama."
+    },
+    {
+        "instruction": "Which kingdom did Rama rule?",
+        "response": "Rama ruled the kingdom of Ayodhya."
+    }
+]
