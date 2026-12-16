@@ -1,0 +1,42 @@
+[
+    {
+        "prompt": "What is Python?",
+        "chosen": "Python is a high-level programming language.",
+        "rejected": "Python is just a random computer thing."
+    },
+    {
+        "prompt": "What is RAG?",
+        "chosen": "RAG retrieves relevant external information to generate grounded answers.",
+        "rejected": "RAG is a programming language."
+    },
+    {
+        "prompt": "What is machine learning?",
+        "chosen": "Machine learning allows systems to learn patterns from data.",
+        "rejected": "Machine learning means computers are physically learning."
+    },
+    {
+        "prompt": "What is an LLM?",
+        "chosen": "An LLM is a large language model trained to understand and generate text.",
+        "rejected": "An LLM is a type of database."
+    },
+    {
+        "prompt": "What is Docker?",
+        "chosen": "Docker packages applications and their dependencies into containers.",
+        "rejected": "Docker is a programming language used to build websites."
+    },
+    {
+        "prompt": "What is an embedding?",
+        "chosen": "An embedding represents data as a numerical vector.",
+        "rejected": "An embedding is a database table."
+    },
+    {
+        "prompt": "What is fine-tuning?",
+        "chosen": "Fine-tuning adapts a pretrained model using additional training data.",
+        "rejected": "Fine-tuning means deleting the pretrained model."
+    },
+    {
+        "prompt": "What is attention in Transformers?",
+        "chosen": "Attention helps a model weigh the importance of different tokens.",
+        "rejected": "Attention is a technique for compressing images."
+    }
+]
