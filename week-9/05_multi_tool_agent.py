@@ -20,7 +20,7 @@ local_model = importlib.import_module(
     "01_local_ramayana"
 )
 generate_text = local_model.generate_text
-MODEL_NAME = "gemini-2.5-flash-lite"
+MODEL_NAME = "gemini-3.5-flash-lite"
 
 print("Loading embedding model...")
 
