@@ -1,0 +1,66 @@
+{
+    "metrics": {
+        "total_questions": 5,
+        "routing_accuracy": 100.0,
+        "answer_accuracy": 80.0,
+        "task_success_rate": 80.0,
+        "average_execution_time": 3.84
+    },
+    "test_results": [
+        {
+            "question": "Who is Rama's father?",
+            "expected_route": "retrieval",
+            "actual_route": "retrieval",
+            "route_correct": true,
+            "expected_answer": "Dasharatha",
+            "actual_answer": "Based on the provided context, Rāma's father is **Daçarātha** (also referred to as the king).",
+            "answer_correct": false,
+            "task_success": false,
+            "execution_time": 4.37
+        },
+        {
+            "question": "Who is Rama's wife?",
+            "expected_route": "retrieval",
+            "actual_route": "retrieval",
+            "route_correct": true,
+            "expected_answer": "Sita",
+            "actual_answer": "Based on the provided context, Rāma's wife is **Sitā** (also mentioned as having wives whose hand-maids will be filled with delight, and explicitly referred to as \"Sitā, the captivater of Rāma's heart\").",
+            "answer_correct": true,
+            "task_success": true,
+            "execution_time": 3.5
+        },
+        {
+            "question": "What is 25 multiplied by 4?",
+            "expected_route": "calculator",
+            "actual_route": "calculator",
+            "route_correct": true,
+            "expected_answer": "100",
+            "actual_answer": 100.0,
+            "answer_correct": true,
+            "task_success": true,
+            "execution_time": 2.53
+        },
+        {
+            "question": "What is 10 plus 5?",
+            "expected_route": "calculator",
+            "actual_route": "calculator",
+            "route_correct": true,
+            "expected_answer": "15",
+            "actual_answer": 15.0,
+            "answer_correct": true,
+            "task_success": true,
+            "execution_time": 1.29
+        },
+        {
+            "question": "Explain machine learning.",
+            "expected_route": "general",
+            "actual_route": "general",
+            "route_correct": true,
+            "expected_answer": "learning",
+            "actual_answer": "At its core, **Machine Learning (ML)** is a branch of Artificial Intelligence (AI) that allows computers to learn from data and improve over time without being explicitly programmed for every single task. \n\nTo understand ML, it helps to compare it to traditional computer programming:\n\n*   **Traditional Programming:** You give the computer **Rules** and **Data**, and the computer outputs the **Answers**. *(Example: If age > 18, output \"Adult\").*\n*   **Machine Learning:** You give the computer **Data** and the corresponding **Answers**, and the computer figures out the **Rules**. *(Example: You show the computer 10,000 pictures of adults and children, and it learns the rules that distinguish them).*\n\n---\n\n### How Machine Learning Works (In 4 Steps)\n\n1.  **Data Collection:** You feed a massive amount of data into the system. This could be numbers, text, images, or audio.\n2.  **Training:** The computer uses algorithms to analyze the data, find patterns, and build a \"model.\" \n3.  **Evaluation:** You test the model with new, unseen data to see how accurate its predictions or decisions are.\n4.  **Deployment & Improvement:** The model is put to work. As it encounters new data, it can continue to learn and improve its accuracy.\n\n---\n\n### The Three Main Types of Machine Learning\n\nDepending on the type of problem you are trying to solve and the data you have, ML generally falls into three categories:\n\n#### 1. Supervised Learning (The \"Teacher\" Approach)\n*   **How it works:** The algorithm is trained on labeled data. This means you show the computer the data *and* the correct answer.\n*   **Analogy:** Teaching a toddler what a dog is by pointing to pictures and saying \"Dog\" until they get it right.\n*   **Common Use Case:** Spam filters (classifying emails as \"Spam\" or \"Not Spam\") or predicting house prices.\n\n#### 2. Unsupervised Learning (The \"Explorer\" Approach)\n*   **How it works:** The algorithm is given unlabeled data and must find hidden patterns or structures on its own, without human guidance.\n*   **Analogy:** Sorting a messy box of assorted Lego bricks by color and shape when no one told you how to do it.\n*   **Common Use Case:** Customer segmentation (grouping shoppers by purchasing habits for targeted marketing) or recommendation systems (Netflix grouping similar movies).\n\n#### 3. Reinforcement Learning (The \"Trial and Error\" Approach)\n*   **How it works:** An AI agent learns to make decisions by performing actions in an environment to achieve a goal. It receives \"rewards\" for good actions and \"penalties\" for bad ones.\n*   **Analogy:** Training a dog with treats: it repeats actions that earn a treat and avoids actions that don't.\n*   **Common Use Case:** Self-driving cars, teaching robots to walk, or AI beating humans at video games (like chess or *Go*).\n\n---\n\n### Real-World Examples You Use Every Day\n\n*   **Streaming Services (Netflix, Spotify):** ML analyzes your viewing or listening history to recommend what you should watch or listen to next.\n*   **Social Media Feeds (TikTok, Instagram):** ML tracks how long you linger on a post, what you like, and what you skip to curate a personalized feed.\n*   **Voice Assistants (Siri, Alexa):** ML powers Natural Language Processing (NLP) to understand human speech and context.\n*   **Fraud Detection:** Banks use ML to instantly spot unusual credit card transactions that deviate from your normal spending habits.\n\n### Summary\nMachine learning is essentially turning experience into expertise for computers. Instead of writing endless lines of code to anticipate every scenario, developers give machines the tools to look at past data, recognize patterns, and make intelligent decisions on their own.",
+            "answer_correct": true,
+            "task_success": true,
+            "execution_time": 7.53
+        }
+    ]
+}
