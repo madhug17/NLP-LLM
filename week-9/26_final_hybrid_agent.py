@@ -3,6 +3,7 @@ import time
 from pathlib import Path
 import importlib.util
 import sys
+import sqlite3
 
 BASE_DIR = Path(__file__).resolve().parent
 
