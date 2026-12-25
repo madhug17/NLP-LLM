@@ -53,6 +53,8 @@ def display_memories():
         print(f"Question: {question}")
         print(f"Answer: {answer}")
         print(f"Route: {route}")
+if __name__ == "__main__":
+    initialize_memory()
 while True:
     question = input("\nEnter question: ")
     if question.lower() == "exit":
