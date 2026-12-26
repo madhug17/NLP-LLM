@@ -12,25 +12,42 @@ Supported or Unsupported?
 Display answer + evidence
 
 """
+
 import os
 import json
-from pathlib import Path
 import importlib.util
+from pathlib import Path
 from google import genai
+
 BASE_DIR = Path(__file__).resolve().parent
+
+
+# Load the token tracker
+tracker_spec = importlib.util.spec_from_file_location(
+    "tracker",
+    BASE_DIR / "15_token_cost_tracking.py"
+)
+tracker = importlib.util.module_from_spec(tracker_spec)
+tracker_spec.loader.exec_module(tracker)
+
+
+# Load ChromaDB retrieval
 spec = importlib.util.spec_from_file_location(
     "retrieval",
     BASE_DIR / "07_metadata_retrieval.py"
 )
-retrieval = importlib.util.module_from_spec(
-    spec
-)
+retrieval = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(retrieval)
+
+
 client = genai.Client(
     api_key=os.environ["GEMINI_API_KEY"]
 )
+
 MODEL_NAME = "gemini-3.5-flash-lite"
-def generate_answer(question,context):
+
+
+def generate_answer(question, context):
     prompt = f"""
     Answer the question using only the provided context.
 
@@ -47,12 +64,19 @@ def generate_answer(question,context):
 
     Answer:
     """
+
     results = client.models.generate_content(
         model=MODEL_NAME,
-        contents = prompt
+        contents=prompt
     )
+
+    # Track generation tokens
+    tracker.track_usage("Generation", results)
+
     return results.text or ""
-def verify_answer(question,answer,context):
+
+
+def verify_answer(question, answer, context):
     prompt = f"""
     You are an answer verification system.
 
@@ -86,6 +110,7 @@ def verify_answer(question,answer,context):
     Context:
     {context}
     """
+
     response = client.models.generate_content(
         model=MODEL_NAME,
         contents=prompt,
@@ -93,34 +118,52 @@ def verify_answer(question,answer,context):
             "response_mime_type": "application/json"
         }
     )
-    return json.loads(response.text) #- json.load() → Reads JSON from an open file.
-                                     #- json.loads() → Converts a JSON string into a Python dictionary.
+
+    # Track verification tokens
+    tracker.track_usage("Verification", response)
+
+    return json.loads(response.text)
+
+
 def run_rag(question):
-    results = retrieval.retrieve(question,top_k=5)
+    results = retrieval.retrieve(question, top_k=5)
+
     context = ""
+
     for i in range(len(results["ids"][0])):
         metadata = results["metadatas"][0][i]
         text = results["documents"][0][i]
+
         context += f"""
         Source: {metadata["source"]}
         Page: {metadata["page_number"]}
         Content: {text}
 
         """
-        answer = generate_answer(question,context)
-        verification = verify_answer(
-            question,
-            answer,
-            context
 
-        )
-        return answer,verification
-if __name__== "__main__":
+    answer = generate_answer(question, context)
+
+    verification = verify_answer(
+        question,
+        answer,
+        context
+    )
+
+    return answer, verification
+
+
+if __name__ == "__main__":
     while True:
         question = input("\nEnter question: ")
-        if question.lower() in ("exit","stop"):
+
+        if question.lower() in ("exit", "stop"):
             break
+
+        # Start a fresh report for each question
+        tracker.reset_usage()
+
         answer, verification = run_rag(question)
+
         print("\nGenerated Answer:")
         print(answer)
 
@@ -129,3 +172,5 @@ if __name__== "__main__":
 
         print("\nReason:")
         print(verification["reason"])
+
+        tracker.print_usage_report()

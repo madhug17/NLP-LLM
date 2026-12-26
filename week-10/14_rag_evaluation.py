@@ -42,7 +42,7 @@ detector = load_module(
     "detector",
     BASE_DIR / "10_hallucination_detection.py"
 )
-
+tracker = detector.tracker
 
 # Evaluation dataset
 TEST_DATA = [
@@ -145,6 +145,8 @@ Return only JSON in this format:
             temperature=0
         )
     )
+    tracker.track_usage("Advanced Evaluation",response)
+    
 
     result = json.loads(response.text)
 
@@ -187,7 +189,7 @@ def evaluate_question(test):
 
     print("\n" + "=" * 50)
     print("Question:", question)
-
+    tracker.reset_usage()
     start = time.perf_counter()
 
     # Retrieve chunks
@@ -241,7 +243,7 @@ def evaluate_question(test):
     print(f"Context Precision: {metrics['context_precision']:.2%}")
     print(f"Context Recall: {metrics['context_recall']:.2%}")
     print(f"Total Latency: {elapsed:.2f}s")
-
+    tracker.print_usage_report()
     return {
         "retrieval_hit": retrieval_hit,
         "answer_correct": answer_correct,
