@@ -5,7 +5,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR/"chroma_db"
 COLLECTION_NAME = "multi_document_chunks"
 TOP_K = 10
-SIMILARITY_THRESHOLD = 0.70
+SIMILARITY_THRESHOLD = 0.65
 print("Loading embedding model...")
 model = SentenceTransformer(
     "all-MiniLM-L6-v2",
