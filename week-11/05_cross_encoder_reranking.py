@@ -66,7 +66,7 @@ def rerank_chunks(question, retrieved_chunks):
     pairs = []
     for chunk in retrieved_chunks:
         pairs.append([
-            question,
+            question, # question and answer like chunks 
             chunk["text"]
         ])
     scores = reranker.predict(
