@@ -8,3 +8,6 @@ week-4/ramayana_distilgpt2_finetuned/
 *.pth
 *ramayana_distilgpt2_finetuned/
 *chroma_db/
+
+.env
+**/.env
